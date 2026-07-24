@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('e_resources', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->enum('type', ['ebook', 'journal', 'past_paper', 'thesis'])->default('ebook');
+            $table->foreignId('category_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('file_path');
+            $table->enum('access_level', ['all', 'members_only', 'faculty_only', 'staff_only'])->default('all');
+            $table->foreignId('uploaded_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->unsignedInteger('downloads_count')->default(0);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('e_resources');
+    }
+};
